@@ -203,6 +203,56 @@ class TestFastApiAndMarimoNotebook(unittest.TestCase):
         # Restore Live Mode
         self.client.post("/api/demo-mode", json={"enabled": False})
 
+    def test_github_pages_web_demo_build_and_sync(self):
+        import csv
+        import tempfile
+
+        from scripts.build_pages_demo import GUIDE_SECTIONS, build_pages_site
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            out_dir = build_pages_site(Path(tmp_dir) / "_site")
+            index_html = (out_dir / "index.html").read_text(encoding="utf-8")
+            guide_html = (out_dir / "guide" / "index.html").read_text(encoding="utf-8")
+
+            # Verify relative paths & injected web_demo runtime/tour scripts
+            self.assertIn("./web_demo/pages_runtime.js", index_html)
+            self.assertIn("./web_demo/pages_tour_and_studio.js", index_html)
+            self.assertIn("./web_demo/pages_tour_and_studio.css", index_html)
+            self.assertIn("./vendor/plotly.min.js", index_html)
+            self.assertTrue((out_dir / "vendor" / "plotly.min.js").exists())
+            self.assertTrue((out_dir / ".nojekyll").exists())
+
+            # Verify critical DOM IDs/classes shared between static/index.html, app.js, and Guided Tour
+            for required_token in (
+                'id="panel-find"',
+                'id="panel-review"',
+                'id="panel-export"',
+                'id="panel-align"',
+                'id="marimoFrameShell"',
+                "sql-studio-card",
+                'class="top-shell"',
+            ):
+                self.assertIn(required_token, index_html)
+
+            # Verify all guide sections compiled into static guide/index.html
+            for slug, _label, _fname in GUIDE_SECTIONS:
+                self.assertIn(f'data-sec="{slug}"', guide_html)
+
+            # Verify bundled DCLDE_2013 dataset has 300 rows and strictly PUBLIC sharing_code
+            csv_file = out_dir / "web_demo" / "data" / "dclde_2013_public_300.csv"
+            self.assertTrue(csv_file.exists())
+            with csv_file.open("r", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), 300)
+            self.assertTrue(all(r["sharing_code"] == "PUBLIC" for r in rows))
+            self.assertTrue(all(r["call_type_code"] == "RW_UPCALL" for r in rows))
+
+            # Verify bathymetry, R PAMpal plots, and sample alignment files are bundled
+            self.assertTrue((out_dir / "web_demo" / "data" / "etopo_sbnms.json").exists())
+            self.assertTrue((out_dir / "web_demo" / "assets" / "pampal_polar_est.png").exists())
+            self.assertTrue((out_dir / "web_demo" / "assets" / "pampal_polar_utc.png").exists())
+            self.assertTrue((out_dir / "web_demo" / "samples" / "raven_selection_table_sample.txt").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

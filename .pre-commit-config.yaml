@@ -27,7 +27,7 @@ repos:
     rev: v1.15.0
     hooks:
       - id: mypy
-        files: ^(app|tests)/
+        files: ^(app|scripts|tests)/
         additional_dependencies:
           - pydantic>=2.6.0
           - fastapi>=0.110.0

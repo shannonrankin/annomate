@@ -16,10 +16,13 @@
 
 ## How to Start Annomate (No Command Line Experience Needed!)
 
-You do **not** need to know how to use a terminal or command line to run **annomate**! Choose whichever path fits you best:
+You do **not** need to know how to use a terminal or command line to try or run **annomate**! Choose whichever path fits you best:
 
-1. **Recommended — Run Locally on Your Computer (Supports BOTH Offline Demo Mode & Live NOAA VPN Mode):** Download or clone the repository onto your computer once, then double-click `Start_Annomate_Demo.bat` or `Start_Annomate.bat`. *(Note: Clicking a `.bat` file directly on the GitHub webpage only previews its text in your browser—you must download or clone the full `annomate` folder to your computer first!)*
-2. **Zero-Download Browser Preview — GitHub Codespaces (Offline Demo Mode Only):** Run the interactive demo directly inside your web browser from GitHub without downloading anything locally.
+1. **Instant Browser Demo — GitHub Pages (Zero Download, Zero Setup!):**
+   - Open **[https://shannonrankin.github.io/annomate/](https://shannonrankin.github.io/annomate/)** in any web browser!
+   - Opens with an interactive **"Give me a Tour"** walkthrough and lets you test all four workspaces (`Find & Filter`, `Review Studio`, `Export Data`, and `Add & Align`) in your browser using a 300-call `PUBLIC` **`DCLDE_2013` Right Whale Upcall** dataset and a playable synthesized reference call.
+2. **Full Local Platform on Your Computer (Supports BOTH Offline Demo Mode & Live NOAA VPN + Cloud Audio Mode):** Download or clone the repository onto your computer once, then double-click `Start_Annomate_Demo.bat` or `Start_Annomate.bat`. *(Note: Clicking a `.bat` file directly on the GitHub webpage only previews its text in your browser—you must download or clone the full `annomate` folder to your computer first!)*
+3. **Cloud Container Alternative — GitHub Codespaces (Offline Demo Mode):** Run the Python server inside a cloud browser container from GitHub without installing Python locally.
 
 ---
 
@@ -162,6 +165,7 @@ When Annomate is running, click **`Docs & Component Guides ↗`** in the top bar
 - **[03 · Export Studio & Cloud Audio Guide](docs/03_EXPORT_STUDIO_GUIDE.md)**
 - **[04 · Add & Align Annotations Guide](docs/04_ADD_AND_ALIGN_ANNOTATIONS_GUIDE.md)**
 - **[NMFS Database & Schema Reference](docs/ANNOTATION_DATA_GUIDE.md)**
+- **[GitHub Pages Web Demo & AI Sync Guide](docs/WEB_DEMO_MAINTENANCE.md)** *(plus root [`AGENTS.md`](AGENTS.md) for AI assistants)*
 - **Interactive NMFS Database ERD & System Diagram** *(requires NOAA Google login)*:  
   **https://anndb-frontend-app-948464146942.us-east4.run.app/**
 

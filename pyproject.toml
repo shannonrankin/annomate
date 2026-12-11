@@ -27,6 +27,7 @@ dependencies = [
   "fastapi>=0.110.0",
   "google-cloud-storage>=2.16.0",
   "google-genai>=0.3.0",
+  "markdown>=3.5.0",
   "marimo>=0.9.0",
   "numpy>=1.24.0",
   "openpyxl>=3.1.0",
@@ -78,7 +79,7 @@ filterwarnings = [
 
 [tool.mypy]
 python_version = "3.10"
-files = ["app", "tests"]
+files = ["app", "scripts", "tests"]
 strict = true
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
@@ -108,7 +109,7 @@ ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 110
-extend-exclude = ["data", ".venv"]
+extend-exclude = ["data", ".venv", "_site"]
 
 [tool.ruff.lint]
 select = [
